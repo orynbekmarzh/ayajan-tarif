@@ -597,11 +597,6 @@ th { background: #eff6ff; color: var(--blue-deep); }
           <input type="tel" id="c-phone" placeholder="8 7__ ___ __ __">
         </div>
 
-        <div class="form-group">
-          <label id="c-lbl-name" for="c-name">4. Атыңызды жазыңыз:</label>
-          <input type="text" id="c-name" placeholder="Мысалы: Айдана">
-        </div>
-
         <button type="button" class="btn" style="width: 100%; margin-top: 4px;" id="c-next-btn" onclick="goToStep2()">✅ Төледім, жалғастыру</button>
       </div>
 
@@ -759,8 +754,6 @@ const I18N = {
     cHalykBtn: '🏦 Halyk Bank арқылы төлеу',
     cLblPhone: '3. Нөміріңізді жазыңыз:',
     cPhonePh: '8 7__ ___ __ __',
-    cLblName: '4. Атыңызды жазыңыз:',
-    cNamePh: 'Мысалы: Айдана',
     cNextBtn: '✅ Төледім, жалғастыру',
     cUssdHint: 'Алдыңғы тарифті өшіру үшін теріңіз:',
     cUssdAppHint: 'Алдыңғы тарифті қалай өшіру керек:',
@@ -823,7 +816,6 @@ const I18N = {
     p30Channel: 'WhatsApp арна сілтемесі:',
     p30Save: '💾 Сақтау',
     toastEnterPhone: 'Нөміріңізді жазыңыз!',
-    toastEnterName: 'Атыңызды жазыңыз!',
     toastCopiedPay: 'Нөмір көшірілді (8 707 407 62 40)!',
     toastCopiedChannel: 'Сілтеме көшірілді!',
     toastSaved: 'Сақталды!',
@@ -846,8 +838,6 @@ const I18N = {
     cHalykBtn: '🏦 Оплатить через Halyk Bank',
     cLblPhone: '3. Напишите ваш номер:',
     cPhonePh: '8 7__ ___ __ __',
-    cLblName: '4. Напишите ваше имя:',
-    cNamePh: 'Например: Айдана',
     cNextBtn: '✅ Оплатил(а), продолжить',
     cUssdHint: 'Наберите команду для отключения прошлого тарифа:',
     cUssdAppHint: 'Как отключить прошлый тариф:',
@@ -910,7 +900,6 @@ const I18N = {
     p30Channel: 'Ссылка на WhatsApp-канал:',
     p30Save: '💾 Сохранить',
     toastEnterPhone: 'Напишите ваш номер!',
-    toastEnterName: 'Напишите ваше имя!',
     toastCopiedPay: 'Номер скопирован (8 707 407 62 40)!',
     toastCopiedChannel: 'Ссылка скопирована!',
     toastSaved: 'Сохранено!',
@@ -920,7 +909,7 @@ const I18N = {
 
 const tariffsData = {
   Tele2: {
-    price: 4000,
+    price: 3900,
     ussd: '*402#',
     isApp: false,
     kk: {
@@ -995,7 +984,7 @@ const tariffsData = {
     }
   },
   Beeline: {
-    price: 4200,
+    price: 5000,
     ussd: '',
     isApp: true,
     kk: {
@@ -1305,9 +1294,7 @@ function renderStep2Box() {
 
 function goToStep2() {
   const phone = document.getElementById('c-phone').value.trim();
-  const name = document.getElementById('c-name').value.trim();
   if (!phone) { toast(t('toastEnterPhone')); return; }
-  if (!name) { toast(t('toastEnterName')); return; }
   renderStep2Box();
   document.getElementById('c-step1').classList.add('hidden');
   document.getElementById('c-step2').classList.remove('hidden');
@@ -1320,14 +1307,14 @@ function backToStep1() {
 
 function submitClientOrder() {
   const phone = document.getElementById('c-phone').value.trim();
-  const name = document.getElementById('c-name').value.trim();
+  if (!phone) { toast(t('toastEnterPhone')); return; }
   const cfg = tariffsData[currentOp];
   const connDate = todayIso();
   const cycles = computeCycleDates(connDate);
 
   const clientRecord = {
     id: Date.now(),
-    name,
+    name: '',
     phone,
     op: currentOp,
     price: cfg.price,
@@ -1341,12 +1328,11 @@ function submitClientOrder() {
   saveState(true);
 
   const msg = lang === 'kk'
-    ? 'Сәлеметсіз бе! Аяжан Тариф:\nТариф: ' + cfg.kk.name + ' (' + cfg.price + ' ₸)\nНөмір: ' + phone + '\nАты: ' + name
-    : 'Здравствуйте! Аяжан Тариф:\nТариф: ' + cfg.ru.name + ' (' + cfg.price + ' ₸)\nНомер: ' + phone + '\nИмя: ' + name;
+    ? 'Сәлеметсіз бе! Аяжан Тариф:\nТариф: ' + cfg.kk.name + ' (' + cfg.price + ' ₸)\nНөмір: ' + phone
+    : 'Здравствуйте! Аяжан Тариф:\nТариф: ' + cfg.ru.name + ' (' + cfg.price + ' ₸)\nНомер: ' + phone;
 
   window.location.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
   document.getElementById('c-phone').value = '';
-  document.getElementById('c-name').value = '';
   backToStep1();
 }
 
@@ -1414,8 +1400,9 @@ function updateTemplateText(val) {
 
 function buildInviteText(client) {
   const tpl = lang === 'kk' ? state.templateKk : state.templateRu;
+  const greeting = client.name ? client.name : (lang === 'kk' ? 'клиент' : 'клиент');
   return tpl
-    .replace(/\{name\}/g, client.name || '')
+    .replace(/\{name\}/g, greeting)
     .replace(/\{phone\}/g, client.phone || '')
     .replace(/\{op\}/g, client.op || '')
     .replace(/\{date\}/g, client.nextMonthDate || '');
@@ -1497,7 +1484,7 @@ function renderAutoTab() {
     return `
       <div class="rem-card ${isDue && !c.inviteSent ? 'due-today' : ''}">
         <div>
-          <strong>${c.name}</strong> • <span>${c.phone}</span> <span class="badge badge-warn">${c.op}</span>
+          <strong>${c.name || c.phone}</strong> • <span>${c.phone}</span> <span class="badge badge-warn">${c.op}</span>
           <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
             ${t('thConn')}: <strong>${c.connectedDate}</strong> → ${t('thNext')}: <strong>${c.nextMonthDate}</strong> → ${t('thRem')}: <strong>${c.inviteDate}</strong>
           </div>
@@ -1527,7 +1514,7 @@ function renderClientsTab() {
 
   tbody.innerHTML = state.clients.map(c => `
     <tr>
-      <td><strong>${c.name}</strong></td>
+      <td><strong>${c.name || c.phone}</strong></td>
       <td>${c.phone}</td>
       <td>${c.op}</td>
       <td>${c.connectedDate}</td>
@@ -1598,8 +1585,6 @@ function applyLangTexts() {
   document.getElementById('c-halyk-btn').innerText = t('cHalykBtn');
   document.getElementById('c-lbl-phone').innerText = t('cLblPhone');
   document.getElementById('c-phone').placeholder = t('cPhonePh');
-  document.getElementById('c-lbl-name').innerText = t('cLblName');
-  document.getElementById('c-name').placeholder = t('cNamePh');
   document.getElementById('c-next-btn').innerText = t('cNextBtn');
   document.getElementById('c-ussd-sub').innerText = t('cUssdSub');
   document.getElementById('c-send-btn').innerText = t('cSendBtn');
