@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta property="og:title" content="Аяжан Тариф — Жаңа жылдық тарифтер">
+<meta property="og:description" content="Операторды таңдап, тарифке онлайн қосылыңыз!">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Аяжан Тариф</title>
+<style>
+:root {
+  --bg-main: #eef5ff;
+  --bg-card: #ffffff;
+  --blue-primary: #1d63ed;
+  --blue-deep: #123c99;
+  --text-dark: #0f2347;
+  --text-muted: #4b6587;
+  --whatsapp: #16a34a;
+  --kaspi-red: #ef4444;
+  --halyk-green: #059669;
+  --shadow: 0 12px 32px rgba(18, 60, 153, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: radial-gradient(circle at top right, #dbeafe 0%, #eef5ff 45%, #e0ecff 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+
+header {
+  background: linear-gradient(120deg, #0f296b 0%, #1d63ed 55%, #0284c7 100%);
+  color: #ffffff;
+  padding: 13px 28px 13px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(15, 41, 107, 0.22);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tiny-admin-btn {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  opacity: 0.92;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: #ffffff;
+  color: var(--blue-deep);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.25);
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+}
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: #ffffff;
+  color: var(--blue-deep);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 18px auto;
+  padding: 0 12px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid #c7dcff;
+  margin-bottom: 16px;
+}
+
+h2 { color: var(--blue-deep); margin-bottom: 12px; font-size: 21px; font-weight: 900; }
+
+.op-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.op-card {
+  border: 2px solid #bfdbfe;
+  background: #f4f8ff;
+  border-radius: 14px;
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--blue-deep);
+  transition: 0.18s ease;
+}
+.op-card.selected {
+  background: linear-gradient(135deg, #1d63ed, #0284c7);
+  color: #ffffff;
+  border-color: var(--blue-primary);
+  box-shadow: 0 6px 16px rgba(29, 99, 237, 0.25);
+}
+
+.tariff-box {
+  background: linear-gradient(180deg, #eff6ff 0%, #e0eeff 100%);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1.5px solid #93c5fd;
+  border-left: 6px solid var(--blue-primary);
+}
+.tariff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid rgba(29, 99, 237, 0.18);
+}
+.tariff-name { font-size: 19px; font-weight: 900; color: var(--blue-deep); }
+.tariff-price {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--blue-primary);
+  background: #ffffff;
+  padding: 5px 13px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+}
+.tariff-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* СТРАНИЦА ВЫИГРЫША */
+.win-main-box {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 65%, #e0f2fe 100%);
+  border: 2px solid #60a5fa;
+  border-radius: 18px;
+  padding: 20px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.win-main-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--blue-deep);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.win-main-sub {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.45;
+}
+
+.channel-big-card {
+  background: #ffffff;
+  border: 2.5px solid #16a34a;
+  border-radius: 18px;
+  padding: 18px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12);
+}
+.channel-big-label {
+  font-size: 14px;
+  font-weight: 900;
+  color: #166534;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.channel-big-url {
+  display: block;
+  background: #f0fdf4;
+  border: 1.5px dashed #16a34a;
+  border-radius: 14px;
+  padding: 14px 12px;
+  margin-bottom: 14px;
+  color: #0f2347;
+  font-weight: 900;
+  font-size: 16px;
+  word-break: break-all;
+  text-decoration: none;
+}
+.channel-big-url:hover {
+  background: #dcfce7;
+}
+
+.visual-guide-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.visual-step {
+  background: #f8fbff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 14px;
+}
+.visual-step-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.step-num-circle {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-heading {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--blue-deep);
+}
+.step-desc {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* ВИЗУАЛЬНЫЕ МАКЕТЫ ЭКРАНОВ */
+.mock-screen {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.mock-btn-green {
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: center;
+  display: block;
+}
+.mock-btn-blue {
+  background: #1d63ed;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.mock-channel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mock-channel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #0f2347;
+}
+.mock-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a, #0284c7);
+  color: #ffffff;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.mock-sub-pill {
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #16a34a;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.pay-box {
+  background: #f8fbff;
+  border: 2px dashed #60a5fa;
+  border-radius: 16px;
+  padding: 16px 14px;
+  margin: 14px 0 16px;
+  text-align: center;
+}
+.pay-step-title { font-size: 16.5px; font-weight: 900; color: var(--blue-deep); margin-bottom: 4px; }
+.pay-step-sub { font-size: 13.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.pay-num { font-size: 23px; font-weight: 900; color: var(--blue-primary); margin: 6px 0; }
+.pay-owner {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--blue-deep);
+  background: #dbeafe;
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.pay-btns { display: flex; flex-direction: column; gap: 10px; }
+
+.form-group { margin-bottom: 12px; }
+label { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 6px; color: var(--blue-deep); }
+input, select, textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #f8fbff;
+  color: var(--text-dark);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  background: #ffffff;
+}
+
+.btn {
+  background: linear-gradient(135deg, #1d63ed, #0284c7);
+  color: #ffffff;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn-kaspi { background: var(--kaspi-red); width: 100%; }
+.btn-halyk { background: var(--halyk-green); width: 100%; }
+.btn-wa { background: var(--whatsapp); color: #ffffff; }
+.btn-wa-big { background: var(--whatsapp); color: #ffffff; width: 100%; font-size: 16.5px; min-height: 52px; }
+.btn-wa-full { background: var(--whatsapp); color: #ffffff; width: 100%; font-size: 16px; min-height: 50px; }
+.btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; min-height: 36px; }
+.btn-outline { background: #ffffff; border: 1.5px solid var(--blue-primary); color: var(--blue-deep); }
+.btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.btn-gsheet { background: #0284c7; color: #ffffff; }
+
+.ussd-box {
+  background: #eff6ff;
+  border: 2px solid #93c5fd;
+  border-radius: 16px;
+  padding: 18px 14px;
+  margin: 14px 0;
+  text-align: center;
+}
+.ussd-code {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--blue-primary);
+  background: #ffffff;
+  border: 2px dashed #60a5fa;
+  border-radius: 12px;
+  padding: 8px 16px;
+  display: inline-block;
+  margin: 10px 0;
+}
+.ussd-app-note {
+  font-size: 16px;
+  font-weight: 700;
+  background: #ffffff;
+  border: 1.5px solid #93c5fd;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stat-box { background: #f4f8ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 12px; }
+.stat-title { font-size: 12px; color: var(--text-muted); font-weight: 700; }
+.stat-val { font-size: 20px; font-weight: 900; color: var(--blue-primary); margin-top: 4px; }
+
+.rem-card {
+  background: #f8fbff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.rem-card.due-today { border-color: #16a34a; background: #f0fdf4; }
+
+.badge { padding: 4px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 800; display: inline-block; }
+.badge-ok { background: #dcfce7; color: #166534; }
+.badge-warn { background: #fef9c3; color: #854d0e; }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #dbeafe; }
+th { background: #eff6ff; color: var(--blue-deep); }
+
+.gsheet-bar {
+  background: #f0f9ff;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.err-msg { color: #dc2626; font-size: 13px; font-weight: 700; margin-bottom: 10px; min-height: 18px; }
+.hidden { display: none !important; }
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--blue-deep);
+  color: #ffffff;
+  padding: 13px 18px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: none;
+  z-index: 9999;
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .op-grid { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 15px; border-radius: 16px; }
+  .win-main-title { font-size: 20px; }
+  .channel-big-url { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<button type="button" class="tiny-admin-btn" aria-label="Кабинет" onclick="openAuthView()"></button>
+
+<header>
+  <div class="logo">❄️ Аяжан Тариф</div>
+
+  <div class="nav-group" id="client-nav">
+    <button type="button" class="nav-btn active" id="nav-client" onclick="openClientPage()">Клиенттер</button>
+    <button type="button" class="nav-btn" id="nav-win" onclick="openWinPage()">🎁 Ұтыс</button>
+  </div>
+
+  <div class="nav-group hidden" id="admin-nav">
+    <button type="button" class="nav-btn active" data-tab="auto-msg" id="anav-auto" onclick="openAdminTab('auto-msg', this)">🔔 Шақыру (1 күн бұрын)</button>
+    <button type="button" class="nav-btn" data-tab="clients" id="anav-clients" onclick="openAdminTab('clients', this)">👥 Клиенттер</button>
+    <button type="button" class="nav-btn" data-tab="promo30" id="anav-promo30" onclick="openAdminTab('promo30', this)">🎁 Арна баптау</button>
+    <button type="button" class="nav-btn auth-btn" id="anav-logout" onclick="logoutAdmin()">🚪 Шығу</button>
+  </div>
+
+  <div class="lang-switch">
+    <button type="button" class="lang-btn active" id="btn-kk" onclick="setLang('kk')">ҚАЗ</button>
+    <button type="button" class="lang-btn" id="btn-ru" onclick="setLang('ru')">РУС</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1-БЕТ: ТЕК ТАРИФКЕ ҚОСЫЛУ -->
+  <div id="client-view">
+    <div class="card" style="max-width: 560px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 14px;">
+        <span class="badge badge-ok" id="c-badge">❄️ Қосылу 24/7</span>
+        <h2 id="c-title" style="margin-top: 8px;">Аяжан Тарифке қосылу</h2>
+      </div>
+
+      <label id="c-lbl-op">1. Операторды таңдаңыз:</label>
+      <div class="op-grid">
+        <button type="button" class="op-card selected" onclick="selectClientOp('Tele2', this)">Tele2</button>
+        <button type="button" class="op-card" onclick="selectClientOp('Activ', this)">Activ</button>
+        <button type="button" class="op-card" onclick="selectClientOp('Altel', this)">Altel</button>
+        <button type="button" class="op-card" onclick="selectClientOp('Beeline', this)">Beeline</button>
+      </div>
+
+      <div class="tariff-box" id="c-tariff-box"></div>
+
+      <div id="c-step1">
+        <div class="pay-box">
+          <div class="pay-step-title" id="c-pay-title">2. Төлем жасаңыз:</div>
+          <div class="pay-step-sub" id="c-pay-sub">Kaspi Bank немесе Halyk Bank арқылы</div>
+          <div class="pay-num">8 707 407 62 40</div>
+          <div class="pay-owner" id="c-pay-owner">Аяжан О</div>
+          <div class="pay-btns">
+            <button type="button" class="btn btn-kaspi" id="c-kaspi-btn" onclick="payViaKaspi()">💳 Kaspi Bank арқылы төлеу</button>
+            <button type="button" class="btn btn-halyk" id="c-halyk-btn" onclick="payViaHalyk()">🏦 Halyk Bank арқылы төлеу</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="c-lbl-phone" for="c-phone">3. Нөміріңізді жазыңыз:</label>
+          <input type="tel" id="c-phone" placeholder="8 7__ ___ __ __">
+        </div>
+
+        <div class="form-group">
+          <label id="c-lbl-name" for="c-name">4. Атыңызды жазыңыз:</label>
+          <input type="text" id="c-name" placeholder="Мысалы: Айдана">
+        </div>
+
+        <button type="button" class="btn" style="width: 100%; margin-top: 4px;" id="c-next-btn" onclick="goToStep2()">✅ Төледім, жалғастыру</button>
+      </div>
+
+      <div id="c-step2" class="hidden">
+        <div class="ussd-box">
+          <div id="c-ussd-hint" style="font-size: 15.5px; font-weight: 700; color: var(--blue-deep);"></div>
+          <div id="c-ussd-content"></div>
+          <div id="c-ussd-sub" style="font-size: 14px; color: var(--blue-deep); font-weight: 700; margin-top: 6px;"></div>
+        </div>
+        <button type="button" class="btn btn-wa-full" id="c-send-btn" onclick="submitClientOrder()">🚀 Дайын! WhatsApp-қа жіберу</button>
+        <button type="button" class="btn btn-sm btn-outline" style="width: 100%; margin-top: 10px;" id="c-back-btn" onclick="backToStep1()">← Артқа</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-БЕТ: ҰТЫС БЕТІ (3 АЙ ТЕГІН ТАРИФ + КАНАЛ + КӨРНЕКІ НҰСҚАУЛЫҚ) -->
+  <div id="win-view" class="hidden">
+    <div class="card" style="max-width: 560px; margin: 0 auto;">
+      <div id="w-promo30-content"></div>
+      <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 6px;" id="w-back-to-tariffs" onclick="openClientPage()">← Тарифке қосылу бетіне өту</button>
+    </div>
+  </div>
+
+  <!-- ВХОД -->
+  <div id="auth-view" class="hidden">
+    <div class="card" style="max-width: 390px; margin: 28px auto;">
+      <h2 id="auth-title">Кіру</h2>
+      <div class="form-group">
+        <label id="auth-lbl-login" for="login-input">Логин</label>
+        <input type="text" id="login-input" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label id="auth-lbl-pass" for="pass-input">Құпия сөз</label>
+        <input type="password" id="pass-input" autocomplete="off" onkeydown="if(event.key==='Enter') loginAdmin()">
+      </div>
+      <div class="err-msg" id="auth-err"></div>
+      <button type="button" class="btn" style="width: 100%;" id="auth-btn" onclick="loginAdmin()">Кіру</button>
+    </div>
+  </div>
+
+  <!-- КАБИНЕТ -->
+  <div id="admin-view" class="hidden">
+
+    <div class="gsheet-bar">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:1;">
+        <strong style="color:#0369a1; font-size:13.5px;" id="gs-label">☁️ Клиенттер базасы:</strong>
+        <input type="url" id="gs-url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:180px; background:white; border-color:#7dd3fc; font-size:13.5px; padding:7px 10px;" onchange="saveCloudUrl(this.value)">
+        <button type="button" class="btn btn-sm btn-gsheet" id="gs-pull-btn" onclick="pullFromCloud(true)">🔄 Жүктеу</button>
+        <button type="button" class="btn btn-sm btn-gsheet" id="gs-push-btn" onclick="pushToCloud(true)">☁️ Сақтау</button>
+        <button type="button" class="btn btn-sm btn-outline" id="gs-csv-btn" onclick="exportClientsCsv()">📥 CSV жүктеу</button>
+      </div>
+      <span id="gs-status" style="font-size:12px; font-weight:700; color:#0369a1;"></span>
+    </div>
+
+    <div id="tab-auto-msg">
+      <div class="card">
+        <h2 id="auto-title">🔔 1 айдан кейін — 1 күн бұрын шақыру хабарламасы</h2>
+        <div id="auto-rule-desc" style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;"></div>
+
+        <div class="form-group">
+          <label id="auto-tpl-lbl" for="auto-template">Шақыру хабарламасының мәтіні:</label>
+          <textarea id="auto-template" rows="3" oninput="updateTemplateText(this.value)"></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <label style="margin:0; display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:13.5px;" for="auto-toggle">
+            <input type="checkbox" id="auto-toggle" style="width:18px; height:18px;" onchange="toggleAutoMode(this.checked)">
+            <span id="auto-mode-lbl">Автоматты тексеру және жіберу режимі</span>
+          </label>
+          <button type="button" class="btn btn-sm btn-wa" id="auto-send-due-btn" onclick="sendAllDueInvites()">🚀 Бүгінгі шақыруларды жіберу</button>
+        </div>
+
+        <div id="auto-invites-list"></div>
+      </div>
+    </div>
+
+    <div id="tab-clients" class="hidden">
+      <div class="card">
+        <h2 id="cl-title">👥 Сақталған клиенттер</h2>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-title" id="cl-stat-total">Барлық клиент</div>
+            <div class="stat-val" id="cl-count-total">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title" id="cl-stat-due">Бүгін шақыру (1 күн бұрын)</div>
+            <div class="stat-val" style="color:#16a34a;" id="cl-count-due">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title" id="cl-stat-sum">Төлемдер сомасы</div>
+            <div class="stat-val" id="cl-sum-total">0 ₸</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-name">Аты</th>
+                <th id="th-phone">Нөмірі</th>
+                <th id="th-op">Оператор</th>
+                <th id="th-conn">Қосылған күні</th>
+                <th id="th-next">1 ай өткен күн</th>
+                <th id="th-rem">Шақыру (1 күн бұрын)</th>
+                <th id="th-act">Әрекет</th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-promo30" class="hidden">
+      <div class="card">
+        <h2 id="p30-title">🎁 3 ай тегін тариф — WhatsApp арна сілтемесі</h2>
+        <div class="form-group">
+          <label id="p30-lbl-channel" for="p30-channel">WhatsApp арна сілтемесі:</label>
+          <input type="url" id="p30-channel" placeholder="https://whatsapp.com/channel/...">
+        </div>
+        <button type="button" class="btn" id="p30-save-btn" onclick="savePromo30Settings()">💾 Сақтау</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const ADMIN_LOGIN = 'ayajan_admin';
+const ADMIN_PASS = 'Ayajan2026!';
+const WHATSAPP_NUMBER = '77074076240';
+const PAY_PHONE = '87074076240';
+const DEFAULT_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9ci4S3gvWdqXYKzV1Z';
+const STORAGE_KEY = 'ayajan_tarif_v7';
+const CLOUD_URL_KEY = 'ayajan_tarif_cloud_url';
+const DEFAULT_CLOUD_URL = '';
+
+const I18N = {
+  kk: {
+    navClient: 'Клиенттер',
+    navWin: '🎁 Ұтыс',
+    anavAuto: '🔔 Шақыру (1 күн бұрын)',
+    anavClients: '👥 Клиенттер',
+    anavPromo30: '🎁 Арна баптау',
+    anavLogout: '🚪 Шығу',
+    cBadge: '❄️ Қосылу 24/7',
+    cTitle: 'Аяжан Тарифке қосылу',
+    cLblOp: '1. Операторды таңдаңыз:',
+    cPayTitle: '2. Төлем жасаңыз:',
+    cPaySub: 'Kaspi Bank немесе Halyk Bank арқылы',
+    cPayOwner: 'Аяжан О',
+    cKaspiBtn: '💳 Kaspi Bank арқылы төлеу',
+    cHalykBtn: '🏦 Halyk Bank арқылы төлеу',
+    cLblPhone: '3. Нөміріңізді жазыңыз:',
+    cPhonePh: '8 7__ ___ __ __',
+    cLblName: '4. Атыңызды жазыңыз:',
+    cNamePh: 'Мысалы: Айдана',
+    cNextBtn: '✅ Төледім, жалғастыру',
+    cUssdHint: 'Алдыңғы тарифті өшіру үшін теріңіз:',
+    cUssdAppHint: 'Алдыңғы тарифті қалай өшіру керек:',
+    cUssdSub: 'Өшіргеннен кейін «Дайын» батырмасын басыңыз',
+    cSendBtn: '🚀 Дайын! WhatsApp-қа жіберу',
+    cBackBtn: '← Артқа',
+    winMainTitle: '🎁 3 ай тегін тариф!',
+    winMainSub: 'Аяжан Тариф — арнаға жазылып, 3 ай тегін тариф ұтысына қатысыңыз.',
+    winChannelLabel: 'WhatsApp арна сілтемесі:',
+    winOpenChannelBtn: '📲 Арнаға өту',
+    winCopyLinkBtn: '📋 Сілтемені көшіру',
+    s1Title: '1-қадам: Батырманы басыңыз',
+    s1Desc: 'Жоғарыдағы жасыл батырманы немесе сілтемені басыңыз:',
+    s1MockBtn: '📲 Арнаға өту →',
+    s2Title: '2-қадам: WhatsApp-та ашыңыз',
+    s2Desc: 'Экранда WhatsApp ашу сұрауы шықса, басыңыз:',
+    s2MockBtn: 'WhatsApp-та ашу ↗',
+    s3Title: '3-қадам: «Жазылу» батырмасын басыңыз',
+    s3Desc: 'Арнаның жоғарғы оң жағындағы батырманы басыңыз:',
+    s3ChannelName: 'Аяжан Тариф',
+    s3FollowBtn: '+ Жазылу',
+    s4Title: '4-қадам: Дайын!',
+    s4Desc: 'Белгі осылай өзгерсе — сіз арнадасыз:',
+    s4DoneBadge: '✓ Жазылдыңыз',
+    backToTariffsBtn: '← Тарифке қосылу бетіне өту',
+    authTitle: 'Кіру',
+    authLogin: 'Логин',
+    authPass: 'Құпия сөз',
+    authBtn: 'Кіру',
+    authErr: 'Логин немесе құпия сөз қате!',
+    gsLabel: '☁️ Клиенттер базасы:',
+    gsPull: '🔄 Жүктеу',
+    gsPush: '☁️ Сақтау',
+    gsCsv: '📥 CSV жүктеу',
+    gsSaved: 'Сақталды!',
+    gsLoaded: 'Жүктелді!',
+    gsNoUrl: 'Жергілікті деректер жаңартылды.',
+    autoTitle: '🔔 1 айдан кейін — 1 күн бұрын шақыру хабарламасы',
+    autoRuleDesc: 'Клиент 3-і күні қосылса, келесі айдың 2-сі күні (1 күн бұрын) жаңа тарифке шақыру шығады.',
+    autoTplLbl: 'Шақыру хабарламасының мәтіні:',
+    autoDefaultTpl: 'Сәлеметсіз бе, {name}! Ертең сіздің тарифіңіз аяқталады. Жаңа тарифке қосылуға шақырамыз! Нөміріңіз: {phone}',
+    autoModeLbl: 'Автоматты тексеру және жіберу режимі',
+    autoSendDue: '🚀 Бүгінгі шақыруларды жіберу',
+    sendInviteBtn: '📲 Шақыру жіберу',
+    sentBadge: 'Жіберілді',
+    dueBadge: 'Бүгін жіберу керек (1 күн бұрын)',
+    clTitle: '👥 Сақталған клиенттер',
+    clStatTotal: 'Барлық клиент',
+    clStatDue: 'Бүгін шақыру (1 күн бұрын)',
+    clStatSum: 'Төлемдер сомасы',
+    thName: 'Аты',
+    thPhone: 'Нөмірі',
+    thOp: 'Оператор',
+    thConn: 'Қосылған күні',
+    thNext: '1 ай өткен күн',
+    thRem: 'Шақыру (1 күн бұрын)',
+    thAct: 'Әрекет',
+    noClients: 'Әзірге клиенттер жоқ.',
+    p30Title: '🎁 3 ай тегін тариф — WhatsApp арна сілтемесі',
+    p30Channel: 'WhatsApp арна сілтемесі:',
+    p30Save: '💾 Сақтау',
+    toastEnterPhone: 'Нөміріңізді жазыңыз!',
+    toastEnterName: 'Атыңызды жазыңыз!',
+    toastCopiedPay: 'Нөмір көшірілді (8 707 407 62 40)!',
+    toastCopiedChannel: 'Сілтеме көшірілді!',
+    toastSaved: 'Сақталды!',
+    toastDeleted: 'Өшірілді!'
+  },
+  ru: {
+    navClient: 'Клиенты',
+    navWin: '🎁 Выигрыш',
+    anavAuto: '🔔 Приглашение (за 1 день)',
+    anavClients: '👥 Клиенты',
+    anavPromo30: '🎁 Настройка канала',
+    anavLogout: '🚪 Выход',
+    cBadge: '❄️ Подключение 24/7',
+    cTitle: 'Подключение к Аяжан Тариф',
+    cLblOp: '1. Выберите оператора:',
+    cPayTitle: '2. Сделайте оплату:',
+    cPaySub: 'Через Kaspi Bank или Halyk Bank',
+    cPayOwner: 'Аяжан О',
+    cKaspiBtn: '💳 Оплатить через Kaspi Bank',
+    cHalykBtn: '🏦 Оплатить через Halyk Bank',
+    cLblPhone: '3. Напишите ваш номер:',
+    cPhonePh: '8 7__ ___ __ __',
+    cLblName: '4. Напишите ваше имя:',
+    cNamePh: 'Например: Айдана',
+    cNextBtn: '✅ Оплатил(а), продолжить',
+    cUssdHint: 'Наберите команду для отключения прошлого тарифа:',
+    cUssdAppHint: 'Как отключить прошлый тариф:',
+    cUssdSub: 'После отключения нажмите «Готово»',
+    cSendBtn: '🚀 Готово! Отправить в WhatsApp',
+    cBackBtn: '← Назад',
+    winMainTitle: '🎁 3 месяца бесплатный тариф!',
+    winMainSub: 'Аяжан Тариф — подпишитесь на канал и участвуйте в акции на 3 месяца бесплатный тариф.',
+    winChannelLabel: 'Ссылка на WhatsApp-канал:',
+    winOpenChannelBtn: '📲 Перейти в канал',
+    winCopyLinkBtn: '📋 Скопировать ссылку',
+    s1Title: 'Шаг 1: Нажмите кнопку',
+    s1Desc: 'Нажмите зелёную кнопку или ссылку выше:',
+    s1MockBtn: '📲 Перейти в канал →',
+    s2Title: 'Шаг 2: Откройте в WhatsApp',
+    s2Desc: 'Если телефон спросит, где открыть ссылку — выберите:',
+    s2MockBtn: 'Открыть в WhatsApp ↗',
+    s3Title: 'Шаг 3: Нажмите «Подписаться»',
+    s3Desc: 'В правом верхнем углу канала нажмите кнопку:',
+    s3ChannelName: 'Аяжан Тариф',
+    s3FollowBtn: '+ Подписаться',
+    s4Title: 'Шаг 4: Готово!',
+    s4Desc: 'Кнопка изменится на такую — вы подписаны:',
+    s4DoneBadge: '✓ Вы подписаны',
+    backToTariffsBtn: '← Перейти к подключению тарифа',
+    authTitle: 'Вход',
+    authLogin: 'Логин',
+    authPass: 'Пароль',
+    authBtn: 'Войти',
+    authErr: 'Неверный логин или пароль!',
+    gsLabel: '☁️ База клиентов:',
+    gsPull: '🔄 Загрузить',
+    gsPush: '☁️ Сохранить',
+    gsCsv: '📥 Скачать CSV',
+    gsSaved: 'Сохранено!',
+    gsLoaded: 'Загружено!',
+    gsNoUrl: 'Локальные данные обновлены.',
+    autoTitle: '🔔 Через месяц — приглашение за 1 день до даты',
+    autoRuleDesc: 'Если клиент подключился 3-го числа, то 2-го числа следующего месяца (за 1 день) появляется приглашение на новый тариф.',
+    autoTplLbl: 'Текст приглашения:',
+    autoDefaultTpl: 'Здравствуйте, {name}! Завтра заканчивается срок вашего тарифа. Приглашаем подключить новый тариф! Номер: {phone}',
+    autoModeLbl: 'Автоматический режим проверки и отправки',
+    autoSendDue: '🚀 Отправить сегодняшние приглашения',
+    sendInviteBtn: '📲 Отправить приглашение',
+    sentBadge: 'Отправлено',
+    dueBadge: 'Отправить сегодня (за 1 день)',
+    clTitle: '👥 Сохранённые клиенты',
+    clStatTotal: 'Всего клиентов',
+    clStatDue: 'Приглашений сегодня (за 1 день)',
+    clStatSum: 'Сумма оплат',
+    thName: 'Имя',
+    thPhone: 'Номер',
+    thOp: 'Оператор',
+    thConn: 'Дата подключения',
+    thNext: 'Дата через месяц',
+    thRem: 'Приглашение (за 1 день)',
+    thAct: 'Действие',
+    noClients: 'Клиентов пока нет.',
+    p30Title: '🎁 3 месяца бесплатный тариф — ссылка на WhatsApp-канал',
+    p30Channel: 'Ссылка на WhatsApp-канал:',
+    p30Save: '💾 Сохранить',
+    toastEnterPhone: 'Напишите ваш номер!',
+    toastEnterName: 'Напишите ваше имя!',
+    toastCopiedPay: 'Номер скопирован (8 707 407 62 40)!',
+    toastCopiedChannel: 'Ссылка скопирована!',
+    toastSaved: 'Сохранено!',
+    toastDeleted: 'Удалено!'
+  }
+};
+
+const tariffsData = {
+  Tele2: {
+    price: 3900,
+    ussd: '*402#',
+    isApp: false,
+    kk: {
+      name: 'Tele2 отбасылық',
+      period: '1 ай',
+      items: [
+        '🌐 Интернет — толық шексіз (безлимит)',
+        '📞 Tele2 және Altel қоңырау — шексіз',
+        '📱 Басқа операторларға — 400 минут',
+        '⏳ Мерзімі — 1 ай'
+      ]
+    },
+    ru: {
+      name: 'Tele2 семейный',
+      period: '1 месяц',
+      items: [
+        '🌐 Интернет — полный безлимит',
+        '📞 Звонки на Tele2 и Altel — безлимит',
+        '📱 На других операторов — 400 минут',
+        '⏳ Срок действия — 1 месяц'
+      ]
+    }
+  },
+  Activ: {
+    price: 3500,
+    ussd: '*166*1*11*1#',
+    isApp: false,
+    kk: {
+      name: 'Activ отбасылық',
+      period: '1 ай',
+      items: [
+        '🌐 Интернет — толық шексіз (безлимит)',
+        '📞 Activ және Tele2 қоңырау — шексіз',
+        '📱 Басқа операторларға — 700 минут',
+        '⏳ Мерзімі — 1 ай'
+      ]
+    },
+    ru: {
+      name: 'Activ семейный',
+      period: '1 месяц',
+      items: [
+        '🌐 Интернет — полный безлимит',
+        '📞 Звонки на Activ и Tele2 — безлимит',
+        '📱 На других операторов — 700 минут',
+        '⏳ Срок действия — 1 месяц'
+      ]
+    }
+  },
+  Altel: {
+    price: 3500,
+    ussd: '*402#',
+    isApp: false,
+    kk: {
+      name: 'Altel отбасылық',
+      period: '1 ай',
+      items: [
+        '🌐 Интернет — толық шексіз (безлимит)',
+        '📞 Altel және Tele2 қоңырау — шексіз',
+        '📱 Басқа операторларға — 400 минут',
+        '⏳ Мерзімі — 1 ай'
+      ]
+    },
+    ru: {
+      name: 'Altel семейный',
+      period: '1 месяц',
+      items: [
+        '🌐 Интернет — полный безлимит',
+        '📞 Звонки на Altel и Tele2 — безлимит',
+        '📱 На других операторов — 400 минут',
+        '⏳ Срок действия — 1 месяц'
+      ]
+    }
+  },
+  Beeline: {
+    price: 5000,
+    ussd: '',
+    isApp: true,
+    kk: {
+      name: 'Beeline отбасылық',
+      period: '1 ай',
+      items: [
+        '🌐 Интернет — толық шексіз (безлимит)',
+        '📞 Beeline қоңырау — шексіз',
+        '📱 Басқа операторларға — 700 минут',
+        '⏳ Мерзімі — 1 ай'
+      ],
+      appText: '📲 «Мой Beeline» қосымшасына кіріп, алдыңғы тарифіңізді өшіріңіз.'
+    },
+    ru: {
+      name: 'Beeline семейный',
+      period: '1 месяц',
+      items: [
+        '🌐 Интернет — полный безлимит',
+        '📞 Звонки на Beeline — безлимит',
+        '📱 На других операторов — 700 минут',
+        '⏳ Срок действия — 1 месяц'
+      ],
+      appText: '📲 Зайдите в приложение «Мой Beeline» и отключите прошлый тариф.'
+    }
+  }
+};
+
+let lang = 'kk';
+let currentOp = 'Tele2';
+let isAuthed = false;
+let autoSendTriggeredTodayKey = '';
+let toastTimer = null;
+
+let state = {
+  clients: [],
+  autoEnabled: true,
+  templateKk: I18N.kk.autoDefaultTpl,
+  templateRu: I18N.ru.autoDefaultTpl,
+  channelUrl: DEFAULT_CHANNEL_URL
+};
+
+function t(k) {
+  return (I18N[lang] && I18N[lang][k]) || I18N.kk[k] || k;
+}
+
+function getChannelUrl() {
+  const u = (state.channelUrl || DEFAULT_CHANNEL_URL || '').trim();
+  return u || DEFAULT_CHANNEL_URL;
+}
+
+function toIsoDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function todayIso() {
+  return toIsoDate(new Date());
+}
+
+function computeCycleDates(connectIso) {
+  const parts = String(connectIso || todayIso()).split('-').map(Number);
+  const year = parts[0];
+  const monthIdx = (parts[1] || 1) - 1;
+  const day = parts[2] || 1;
+  const nextMonthFirst = new Date(year, monthIdx + 1, 1);
+  const lastDayOfNextMonth = new Date(nextMonthFirst.getFullYear(), nextMonthFirst.getMonth() + 1, 0).getDate();
+  const clampedDay = Math.min(day, lastDayOfNextMonth);
+  const nextMonthDate = new Date(nextMonthFirst.getFullYear(), nextMonthFirst.getMonth(), clampedDay);
+  const inviteDate = new Date(nextMonthDate.getFullYear(), nextMonthDate.getMonth(), nextMonthDate.getDate() - 1);
+  return {
+    nextMonthIso: toIsoDate(nextMonthDate),
+    inviteIso: toIsoDate(inviteDate)
+  };
+}
+
+function saveState(syncCloud = true) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  if (syncCloud) pushToCloud(false);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      if (parsed.promo30 && parsed.promo30.channelUrl) {
+        state.channelUrl = parsed.promo30.channelUrl;
+      }
+    }
+    const url = localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL;
+    const inp = document.getElementById('gs-url');
+    if (inp && url) inp.value = url;
+  } catch (e) {}
+}
+
+function saveCloudUrl(val) {
+  try { localStorage.setItem(CLOUD_URL_KEY, (val || '').trim()); } catch (e) {}
+  toast(t('toastSaved'));
+}
+
+function pushToCloud(showMsg = false) {
+  const url = (document.getElementById('gs-url')?.value || localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL).trim();
+  if (!url) {
+    if (showMsg) {
+      document.getElementById('gs-status').innerText = '✅ ' + t('toastSaved');
+      toast(t('toastSaved'));
+    }
+    return;
+  }
+  fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'sync_all', state })
+  }).then(() => {
+    if (showMsg) {
+      document.getElementById('gs-status').innerText = '✅ ' + t('gsSaved');
+      toast(t('gsSaved'));
+    }
+  }).catch(() => {
+    if (showMsg) toast(t('toastSaved'));
+  });
+}
+
+function pullFromCloud(showMsg = false) {
+  const url = (document.getElementById('gs-url')?.value || localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL).trim();
+  if (!url) {
+    loadState();
+    renderWinPage();
+    if (isAuthed) refreshAdmin();
+    if (showMsg) {
+      document.getElementById('gs-status').innerText = 'ℹ️ ' + t('gsNoUrl');
+      toast(t('gsNoUrl'));
+    }
+    return;
+  }
+  fetch(url).then(r => r.json()).then(res => {
+    if (res && res.ok && res.state) {
+      state = Object.assign(state, res.state);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderWinPage();
+      if (isAuthed) refreshAdmin();
+      if (showMsg) {
+        document.getElementById('gs-status').innerText = '✅ ' + t('gsLoaded');
+        toast(t('gsLoaded'));
+      }
+    }
+  }).catch(() => {
+    if (showMsg) toast(t('gsNoUrl'));
+  });
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.innerText = msg;
+  el.style.display = 'block';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+
+function copyText(txt, toastKey) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+  }
+  if (toastKey) toast(t(toastKey));
+}
+
+function payViaKaspi() {
+  copyText(PAY_PHONE, 'toastCopiedPay');
+  setTimeout(() => { window.location.href = 'https://kaspi.kz/transfers'; }, 350);
+}
+
+function payViaHalyk() {
+  copyText(PAY_PHONE, 'toastCopiedPay');
+  setTimeout(() => { window.location.href = 'https://homebank.kz/transfers'; }, 350);
+}
+
+function openClientPage() {
+  switchView('client-view', document.getElementById('nav-client'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openWinPage() {
+  renderWinPage();
+  switchView('win-view', document.getElementById('nav-win'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectClientOp(op, el) {
+  currentOp = op;
+  document.querySelectorAll('#client-view .op-card').forEach(c => c.classList.remove('selected'));
+  if (el) el.classList.add('selected');
+  renderTariffBox();
+  if (!document.getElementById('c-step2').classList.contains('hidden')) {
+    renderStep2Box();
+  }
+}
+
+function renderTariffBox() {
+  const cfg = tariffsData[currentOp];
+  const info = cfg[lang];
+  document.getElementById('c-tariff-box').innerHTML = `
+    <div class="tariff-header">
+      <span class="tariff-name">${info.name}</span>
+      <span class="tariff-price">${cfg.price} ₸ / ${info.period}</span>
+    </div>
+    <ul class="tariff-details">
+      ${info.items.map(i => `<li>${i}</li>`).join('')}
+    </ul>
+  `;
+}
+
+function renderWinPage() {
+  const chUrl = getChannelUrl();
+  document.getElementById('w-promo30-content').innerHTML = `
+    <div class="win-main-box">
+      <div class="win-main-title">${t('winMainTitle')}</div>
+      <div class="win-main-sub">${t('winMainSub')}</div>
+    </div>
+
+    <div class="channel-big-card">
+      <div class="channel-big-label">${t('winChannelLabel')}</div>
+      <a class="channel-big-url" href="${chUrl}" target="_blank" rel="noopener noreferrer">${chUrl}</a>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a class="btn btn-wa-big" href="${chUrl}" target="_blank" rel="noopener noreferrer">${t('winOpenChannelBtn')}</a>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="copyText('${chUrl.replace(/'/g, "\'")}', 'toastCopiedChannel')">${t('winCopyLinkBtn')}</button>
+      </div>
+    </div>
+
+    <div class="visual-guide-wrap">
+      <div class="visual-step">
+        <div class="visual-step-top">
+          <span class="step-num-circle">1</span>
+          <span class="step-heading">${t('s1Title')}</span>
+        </div>
+        <div class="step-desc">${t('s1Desc')}</div>
+        <div class="mock-screen">
+          <span class="mock-btn-green">${t('s1MockBtn')}</span>
+        </div>
+      </div>
+
+      <div class="visual-step">
+        <div class="visual-step-top">
+          <span class="step-num-circle">2</span>
+          <span class="step-heading">${t('s2Title')}</span>
+        </div>
+        <div class="step-desc">${t('s2Desc')}</div>
+        <div class="mock-screen" style="text-align:center;">
+          <span class="mock-btn-blue">${t('s2MockBtn')}</span>
+        </div>
+      </div>
+
+      <div class="visual-step">
+        <div class="visual-step-top">
+          <span class="step-num-circle">3</span>
+          <span class="step-heading">${t('s3Title')}</span>
+        </div>
+        <div class="step-desc">${t('s3Desc')}</div>
+        <div class="mock-screen">
+          <div class="mock-channel-header">
+            <div class="mock-channel-title">
+              <span class="mock-avatar">А</span>
+              <span>${t('s3ChannelName')}</span>
+            </div>
+            <span class="mock-btn-blue">${t('s3FollowBtn')}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-step">
+        <div class="visual-step-top">
+          <span class="step-num-circle">4</span>
+          <span class="step-heading">${t('s4Title')}</span>
+        </div>
+        <div class="step-desc">${t('s4Desc')}</div>
+        <div class="mock-screen">
+          <div class="mock-channel-header">
+            <div class="mock-channel-title">
+              <span class="mock-avatar">А</span>
+              <span>${t('s3ChannelName')}</span>
+            </div>
+            <span class="mock-sub-pill">${t('s4DoneBadge')}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderStep2Box() {
+  const cfg = tariffsData[currentOp];
+  const hint = document.getElementById('c-ussd-hint');
+  const box = document.getElementById('c-ussd-content');
+  if (cfg.isApp) {
+    hint.innerText = t('cUssdAppHint');
+    box.innerHTML = `<div class="ussd-app-note">${cfg[lang].appText}</div>`;
+  } else {
+    hint.innerText = t('cUssdHint');
+    box.innerHTML = `<div class="ussd-code">${cfg.ussd}</div>`;
+  }
+}
+
+function goToStep2() {
+  const phone = document.getElementById('c-phone').value.trim();
+  const name = document.getElementById('c-name').value.trim();
+  if (!phone) { toast(t('toastEnterPhone')); return; }
+  if (!name) { toast(t('toastEnterName')); return; }
+  renderStep2Box();
+  document.getElementById('c-step1').classList.add('hidden');
+  document.getElementById('c-step2').classList.remove('hidden');
+}
+
+function backToStep1() {
+  document.getElementById('c-step2').classList.add('hidden');
+  document.getElementById('c-step1').classList.remove('hidden');
+}
+
+function submitClientOrder() {
+  const phone = document.getElementById('c-phone').value.trim();
+  const name = document.getElementById('c-name').value.trim();
+  const cfg = tariffsData[currentOp];
+  const connDate = todayIso();
+  const cycles = computeCycleDates(connDate);
+
+  const clientRecord = {
+    id: Date.now(),
+    name,
+    phone,
+    op: currentOp,
+    price: cfg.price,
+    connectedDate: connDate,
+    nextMonthDate: cycles.nextMonthIso,
+    inviteDate: cycles.inviteIso,
+    inviteSent: false
+  };
+
+  state.clients.unshift(clientRecord);
+  saveState(true);
+
+  const msg = lang === 'kk'
+    ? 'Сәлеметсіз бе! Аяжан Тариф:\nТариф: ' + cfg.kk.name + ' (' + cfg.price + ' ₸)\nНөмір: ' + phone + '\nАты: ' + name
+    : 'Здравствуйте! Аяжан Тариф:\nТариф: ' + cfg.ru.name + ' (' + cfg.price + ' ₸)\nНомер: ' + phone + '\nИмя: ' + name;
+
+  window.location.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+  document.getElementById('c-phone').value = '';
+  document.getElementById('c-name').value = '';
+  backToStep1();
+}
+
+function switchView(id, btn) {
+  ['client-view', 'win-view', 'auth-view', 'admin-view'].forEach(v => document.getElementById(v).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if (btn) {
+    document.querySelectorAll('#client-nav .nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+function openAuthView() {
+  if (isAuthed) {
+    switchView('admin-view');
+    refreshAdmin();
+    return;
+  }
+  document.getElementById('login-input').value = '';
+  document.getElementById('pass-input').value = '';
+  document.getElementById('auth-err').innerText = '';
+  switchView('auth-view');
+}
+
+function loginAdmin() {
+  const l = document.getElementById('login-input').value.trim();
+  const p = document.getElementById('pass-input').value;
+  if (l === ADMIN_LOGIN && p === ADMIN_PASS) {
+    isAuthed = true;
+    document.getElementById('client-nav').classList.add('hidden');
+    document.getElementById('admin-nav').classList.remove('hidden');
+    switchView('admin-view');
+    openAdminTab('auto-msg', document.querySelector('#admin-nav .nav-btn'));
+  } else {
+    document.getElementById('auth-err').innerText = t('authErr');
+  }
+}
+
+function logoutAdmin() {
+  isAuthed = false;
+  document.getElementById('admin-nav').classList.add('hidden');
+  document.getElementById('client-nav').classList.remove('hidden');
+  openClientPage();
+}
+
+function openAdminTab(tab, btn) {
+  document.querySelectorAll('#admin-nav .nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  ['tab-auto-msg', 'tab-clients', 'tab-promo30'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('tab-' + tab).classList.remove('hidden');
+  refreshAdmin();
+}
+
+function refreshAdmin() {
+  renderAutoTab();
+  renderClientsTab();
+  renderPromo30Form();
+}
+
+function updateTemplateText(val) {
+  if (lang === 'kk') state.templateKk = val;
+  else state.templateRu = val;
+  saveState(false);
+}
+
+function buildInviteText(client) {
+  const tpl = lang === 'kk' ? state.templateKk : state.templateRu;
+  return tpl
+    .replace(/\{name\}/g, client.name || '')
+    .replace(/\{phone\}/g, client.phone || '')
+    .replace(/\{op\}/g, client.op || '')
+    .replace(/\{date\}/g, client.nextMonthDate || '');
+}
+
+function sendInviteToClient(clientId) {
+  const cl = state.clients.find(c => String(c.id) === String(clientId));
+  if (!cl) return;
+  const cleanPhone = String(cl.phone || '').replace(/\D/g, '');
+  const text = buildInviteText(cl);
+  cl.inviteSent = true;
+  saveState(true);
+  renderAutoTab();
+  renderClientsTab();
+  if (cleanPhone) {
+    window.open('https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(text), '_blank');
+  }
+}
+
+function sendAllDueInvites() {
+  const today = todayIso();
+  const dueList = state.clients.filter(c => c.inviteDate === today && !c.inviteSent);
+  dueList.forEach((c, idx) => {
+    setTimeout(() => sendInviteToClient(c.id), idx * 550);
+  });
+}
+
+function toggleAutoMode(checked) {
+  state.autoEnabled = checked;
+  saveState(true);
+  if (checked) {
+    runAutomaticCheck(true);
+  }
+}
+
+function runAutomaticCheck(allowOpen = false) {
+  if (!state.autoEnabled) return;
+  const today = todayIso();
+  const dueList = state.clients.filter(c => c.inviteDate === today && !c.inviteSent);
+  if (!dueList.length) return;
+  if (allowOpen && autoSendTriggeredTodayKey !== today) {
+    autoSendTriggeredTodayKey = today;
+    dueList.forEach((c, idx) => {
+      setTimeout(() => sendInviteToClient(c.id), idx * 550);
+    });
+  }
+}
+
+function renderAutoTab() {
+  document.getElementById('auto-title').innerText = t('autoTitle');
+  document.getElementById('auto-rule-desc').innerText = t('autoRuleDesc');
+  document.getElementById('auto-tpl-lbl').innerText = t('autoTplLbl');
+  document.getElementById('auto-mode-lbl').innerText = t('autoModeLbl');
+  document.getElementById('auto-send-due-btn').innerText = t('autoSendDue');
+  document.getElementById('auto-toggle').checked = Boolean(state.autoEnabled);
+
+  const tplArea = document.getElementById('auto-template');
+  tplArea.value = lang === 'kk' ? state.templateKk : state.templateRu;
+
+  const today = todayIso();
+  const listEl = document.getElementById('auto-invites-list');
+  if (!state.clients.length) {
+    listEl.innerHTML = `<div style="color:var(--text-muted); padding:8px;">${t('noClients')}</div>`;
+    return;
+  }
+
+  const dueToday = state.clients.filter(c => c.inviteDate === today);
+  const upcoming = state.clients.filter(c => c.inviteDate !== today);
+  const ordered = [...dueToday, ...upcoming];
+
+  listEl.innerHTML = ordered.map(c => {
+    const isDue = c.inviteDate === today;
+    const statusBadge = c.inviteSent
+      ? `<span class="badge badge-ok">✅ ${t('sentBadge')}</span>`
+      : (isDue
+        ? `<span class="badge badge-ok">🔔 ${t('dueBadge')}</span>`
+        : `<span class="badge badge-warn">📅 ${c.inviteDate}</span>`);
+
+    return `
+      <div class="rem-card ${isDue && !c.inviteSent ? 'due-today' : ''}">
+        <div>
+          <strong>${c.name}</strong> • <span>${c.phone}</span> <span class="badge badge-warn">${c.op}</span>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+            ${t('thConn')}: <strong>${c.connectedDate}</strong> → ${t('thNext')}: <strong>${c.nextMonthDate}</strong> → ${t('thRem')}: <strong>${c.inviteDate}</strong>
+          </div>
+          <div style="margin-top:5px;">${statusBadge}</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-wa" onclick="sendInviteToClient(${c.id})">${t('sendInviteBtn')}</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderClientsTab() {
+  const today = todayIso();
+  const total = state.clients.length;
+  const due = state.clients.filter(c => c.inviteDate === today && !c.inviteSent).length;
+  const sum = state.clients.reduce((acc, c) => acc + Number(c.price || 0), 0);
+
+  document.getElementById('cl-count-total').innerText = total;
+  document.getElementById('cl-count-due').innerText = due;
+  document.getElementById('cl-sum-total').innerText = sum + ' ₸';
+
+  const tbody = document.getElementById('clients-tbody');
+  if (!total) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">${t('noClients')}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = state.clients.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.phone}</td>
+      <td>${c.op}</td>
+      <td>${c.connectedDate}</td>
+      <td>${c.nextMonthDate}</td>
+      <td>${c.inviteDate} ${c.inviteSent ? '✅' : ''}</td>
+      <td><button type="button" class="btn btn-sm btn-danger" onclick="deleteClient(${c.id})">🗑️</button></td>
+    </tr>
+  `).join('');
+}
+
+function deleteClient(id) {
+  state.clients = state.clients.filter(c => String(c.id) !== String(id));
+  saveState(true);
+  renderClientsTab();
+  renderAutoTab();
+  toast(t('toastDeleted'));
+}
+
+function renderPromo30Form() {
+  document.getElementById('p30-channel').value = getChannelUrl();
+}
+
+function savePromo30Settings() {
+  const val = document.getElementById('p30-channel').value.trim();
+  state.channelUrl = val || DEFAULT_CHANNEL_URL;
+  saveState(true);
+  renderWinPage();
+  toast(t('toastSaved'));
+}
+
+function exportClientsCsv() {
+  const headers = ['Имя', 'Номер', 'Оператор', 'Сумма', 'Дата подключения', 'Дата через месяц', 'Приглашение (за 1 день)'];
+  const rows = state.clients.map(c => [
+    '"' + String(c.name || '').replace(/"/g, '""') + '"',
+    '"' + String(c.phone || '') + '"',
+    c.op,
+    c.price,
+    c.connectedDate,
+    c.nextMonthDate,
+    c.inviteDate
+  ]);
+  const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Ayajan_Tarif_' + todayIso() + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function applyLangTexts() {
+  document.documentElement.lang = lang;
+  document.getElementById('nav-client').innerText = t('navClient');
+  document.getElementById('nav-win').innerText = t('navWin');
+  document.getElementById('anav-auto').innerText = t('anavAuto');
+  document.getElementById('anav-clients').innerText = t('anavClients');
+  document.getElementById('anav-promo30').innerText = t('anavPromo30');
+  document.getElementById('anav-logout').innerText = t('anavLogout');
+
+  document.getElementById('c-badge').innerText = t('cBadge');
+  document.getElementById('c-title').innerText = t('cTitle');
+  document.getElementById('c-lbl-op').innerText = t('cLblOp');
+  document.getElementById('c-pay-title').innerText = t('cPayTitle');
+  document.getElementById('c-pay-sub').innerText = t('cPaySub');
+  document.getElementById('c-pay-owner').innerText = t('cPayOwner');
+  document.getElementById('c-kaspi-btn').innerText = t('cKaspiBtn');
+  document.getElementById('c-halyk-btn').innerText = t('cHalykBtn');
+  document.getElementById('c-lbl-phone').innerText = t('cLblPhone');
+  document.getElementById('c-phone').placeholder = t('cPhonePh');
+  document.getElementById('c-lbl-name').innerText = t('cLblName');
+  document.getElementById('c-name').placeholder = t('cNamePh');
+  document.getElementById('c-next-btn').innerText = t('cNextBtn');
+  document.getElementById('c-ussd-sub').innerText = t('cUssdSub');
+  document.getElementById('c-send-btn').innerText = t('cSendBtn');
+  document.getElementById('c-back-btn').innerText = t('cBackBtn');
+  document.getElementById('w-back-to-tariffs').innerText = t('backToTariffsBtn');
+
+  document.getElementById('auth-title').innerText = t('authTitle');
+  document.getElementById('auth-lbl-login').innerText = t('authLogin');
+  document.getElementById('auth-lbl-pass').innerText = t('authPass');
+  document.getElementById('auth-btn').innerText = t('authBtn');
+
+  document.getElementById('gs-label').innerText = t('gsLabel');
+  document.getElementById('gs-pull-btn').innerText = t('gsPull');
+  document.getElementById('gs-push-btn').innerText = t('gsPush');
+  document.getElementById('gs-csv-btn').innerText = t('gsCsv');
+
+  document.getElementById('cl-title').innerText = t('clTitle');
+  document.getElementById('cl-stat-total').innerText = t('clStatTotal');
+  document.getElementById('cl-stat-due').innerText = t('clStatDue');
+  document.getElementById('cl-stat-sum').innerText = t('clStatSum');
+  document.getElementById('th-name').innerText = t('thName');
+  document.getElementById('th-phone').innerText = t('thPhone');
+  document.getElementById('th-op').innerText = t('thOp');
+  document.getElementById('th-conn').innerText = t('thConn');
+  document.getElementById('th-next').innerText = t('thNext');
+  document.getElementById('th-rem').innerText = t('thRem');
+  document.getElementById('th-act').innerText = t('thAct');
+
+  document.getElementById('p30-title').innerText = t('p30Title');
+  document.getElementById('p30-lbl-channel').innerText = t('p30Channel');
+  document.getElementById('p30-save-btn').innerText = t('p30Save');
+
+  renderTariffBox();
+  renderWinPage();
+  if (!document.getElementById('c-step2').classList.contains('hidden')) renderStep2Box();
+  if (isAuthed) refreshAdmin();
+}
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-kk').classList.toggle('active', l === 'kk');
+  document.getElementById('btn-ru').classList.toggle('active', l === 'ru');
+  applyLangTexts();
+}
+
+loadState();
+applyLangTexts();
+pullFromCloud(false);
+runAutomaticCheck(false);
+setInterval(() => runAutomaticCheck(false), 30000);
+</script>
+</body>
+</html>
